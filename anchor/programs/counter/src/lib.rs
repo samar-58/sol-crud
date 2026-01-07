@@ -5,66 +5,90 @@ use anchor_lang::prelude::*;
 declare_id!("Count3AcZucFDPSFBAeHkQ6AvttieKUkyJ8HiQGhQwe");
 
 #[program]
-pub mod counter {
+pub mod todo {
     use super::*;
+ 
 
-    pub fn close(_ctx: Context<CloseCounter>) -> Result<()> {
-        Ok(())
-    }
+ pub fn create_todo(ctx : Context<CreateTodo>,title : String)->Result<()>{
+    let todo = &mut ctx.accounts.todo;
+    todo.owner = *ctx.accounts.owner.key;
+    todo.title = title;
+    todo.is_done = false;
+    Ok(())
+ }
 
-    pub fn decrement(ctx: Context<Update>) -> Result<()> {
-        ctx.accounts.counter.count = ctx.accounts.counter.count.checked_sub(1).unwrap();
-        Ok(())
-    }
-
-    pub fn increment(ctx: Context<Update>) -> Result<()> {
-        ctx.accounts.counter.count = ctx.accounts.counter.count.checked_add(1).unwrap();
-        Ok(())
-    }
-
-    pub fn initialize(_ctx: Context<InitializeCounter>) -> Result<()> {
-        Ok(())
-    }
-
-    pub fn set(ctx: Context<Update>, value: u8) -> Result<()> {
-        ctx.accounts.counter.count = value.clone();
-        Ok(())
-    }
+pub fn update_todo(ctx : Context<UpdateTodo>, title : String, is_done : bool)-> Result<()>{
+let todo = &mut ctx.accounts.todo;
+todo.title = title;
+todo.is_done = is_done;
+    Ok(())
 }
 
-#[derive(Accounts)]
-pub struct InitializeCounter<'info> {
-    #[account(mut)]
-    pub payer: Signer<'info>,
-
-    #[account(
-  init,
-  space = 8 + Counter::INIT_SPACE,
-  payer = payer
-    )]
-    pub counter: Account<'info, Counter>,
-    pub system_program: Program<'info, System>,
+pub fn delete_todo(_ctx: Context<DeleteTodo>, _title: String)-> Result<()>{
+Ok(())
 }
-#[derive(Accounts)]
-pub struct CloseCounter<'info> {
-    #[account(mut)]
-    pub payer: Signer<'info>,
-
-    #[account(
-  mut,
-  close = payer, // close account and return lamports to payer
-    )]
-    pub counter: Account<'info, Counter>,
 }
 
-#[derive(Accounts)]
-pub struct Update<'info> {
-    #[account(mut)]
-    pub counter: Account<'info, Counter>,
-}
-
+//states
 #[account]
 #[derive(InitSpace)]
-pub struct Counter {
-    count: u8,
+pub struct Todo{
+pub owner : Pubkey,
+#[max_len(50)]
+pub title : String,
+pub is_done : bool
 }
+
+//instructions
+
+#[derive(Accounts)]
+#[instruction(title:String)]
+pub struct CreateTodo<'info>{
+#[account(mut)]
+owner : Signer<'info>,
+#[account(
+init,
+payer = owner,
+space = 8 + Todo::INIT_SPACE,
+seeds = [title.as_bytes(), owner.key().as_ref()],
+bump
+)]
+todo : Account<'info,Todo>,
+
+system_program : Program<'info, System>
+}
+
+
+#[derive(Accounts)]
+#[instruction(title:String)]
+pub struct UpdateTodo<'info>{
+#[account(mut)]
+owner : Signer<'info>,
+#[account(
+mut,
+seeds = [title.as_bytes(), owner.key().as_ref()],
+bump,
+realloc = 8 + Todo::INIT_SPACE,
+realloc::payer = owner,
+realloc::zero = true
+)]
+todo : Account<'info,Todo>,
+
+system_program : Program<'info, System>
+}
+
+#[derive(Accounts)]
+#[instruction(title:String)]
+pub struct DeleteTodo<'info>{
+#[account(mut)]
+owner : Signer<'info>,
+#[account(
+mut,
+seeds = [title.as_bytes(), owner.key().as_ref()],
+bump,
+close = owner
+)]
+todo : Account<'info,Todo>,
+system_program : Program<'info, System>
+}
+
