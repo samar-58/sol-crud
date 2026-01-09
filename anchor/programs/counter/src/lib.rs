@@ -2,7 +2,7 @@
 
 use anchor_lang::prelude::*;
 
-declare_id!("Count3AcZucFDPSFBAeHkQ6AvttieKUkyJ8HiQGhQwe");
+declare_id!("6GfZfHsrmDXmaHvHqxhsDA2bm19sqsbXq4GJ6HUeCFXb");
 
 #[program]
 pub mod todo {
