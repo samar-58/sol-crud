@@ -24,9 +24,7 @@ todo.is_done = is_done;
     Ok(())
 }
 
-pub fn delete_todo(_ctx: Context<DeleteTodo>, _title: String)-> Result<()>{
-Ok(())
-}
+
 }
 
 //states
@@ -77,18 +75,5 @@ todo : Account<'info,Todo>,
 system_program : Program<'info, System>
 }
 
-#[derive(Accounts)]
-#[instruction(title:String)]
-pub struct DeleteTodo<'info>{
-#[account(mut)]
-owner : Signer<'info>,
-#[account(
-mut,
-seeds = [title.as_bytes(), owner.key().as_ref()],
-bump,
-close = owner
-)]
-todo : Account<'info,Todo>,
-system_program : Program<'info, System>
-}
+
 
