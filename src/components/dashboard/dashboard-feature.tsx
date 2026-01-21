@@ -28,6 +28,18 @@ export function DashboardFeature() {
             </div>
           ))}
         </div>
+        
+        <div className="mt-8 p-6 bg-gray-100 dark:bg-gray-800 rounded-lg">
+          <h3 className="text-lg font-semibold mb-4">Program Instructions</h3>
+          <div className="text-left space-y-2 text-sm">
+            <p><strong>Create Todo:</strong> Creates a new todo account with a specified title.</p>
+            <p><strong>Update Todo:</strong> Updates the title and completion status of an existing todo.</p>
+            <p><strong>Delete Todo:</strong> Removes a todo account and returns its rent to the owner.</p>
+            <p><strong>Toggle Complete:</strong> Marks a todo as complete or incomplete.</p>
+            <p><strong>Get Todo:</strong> Retrieves the data of a specific todo account.</p>
+            <p><strong>List Todos:</strong> Lists all todos owned by the current wallet.</p>
+          </div>
+        </div>
       </div>
     </div>
   )

@@ -15,9 +15,9 @@ export default function CounterFeature() {
   return publicKey ? (
     <div>
       <AppHero
-        title="Counter"
+        title="Todo Manager"
         subtitle={
-          'Create a new account by clicking the "Create" button. The state of a account is stored on-chain and can be manipulated by calling the program\'s methods (increment, decrement, set, and close).'
+          'Create a new todo by clicking the "Create" button. Manage your todos with increment, decrement, set, and close operations. Use the new toggle feature to mark todos as complete!'
         }
       >
         <p className="mb-6">

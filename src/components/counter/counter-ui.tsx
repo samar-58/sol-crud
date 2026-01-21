@@ -52,7 +52,7 @@ export function CounterList() {
 }
 
 function CounterCard({ account }: { account: PublicKey }) {
-  const { accountQuery, incrementMutation, setMutation, decrementMutation, closeMutation } = useCounterProgramAccount({
+  const { accountQuery, incrementMutation, setMutation, decrementMutation, closeMutation, toggleMutation } = useCounterProgramAccount({
     account,
   })
 
@@ -63,7 +63,7 @@ function CounterCard({ account }: { account: PublicKey }) {
   ) : (
     <Card>
       <CardHeader>
-        <CardTitle>Counter: {count}</CardTitle>
+        <CardTitle>Todo: {count}</CardTitle>
         <CardDescription>
           Account: <ExplorerLink path={`account/${account}`} label={ellipsify(account.toString())} />
         </CardDescription>
@@ -98,6 +98,13 @@ function CounterCard({ account }: { account: PublicKey }) {
             Decrement
           </Button>
           <Button
+            variant="outline"
+            onClick={() => toggleMutation.mutateAsync()}
+            disabled={toggleMutation.isPending}
+          >
+            Toggle Complete
+          </Button>
+          <Button
             variant="destructive"
             onClick={() => {
               if (!window.confirm('Are you sure you want to close this account?')) {
@@ -109,6 +116,10 @@ function CounterCard({ account }: { account: PublicKey }) {
           >
             Close
           </Button>
+        </div>
+        <div className="mt-4 text-sm text-gray-600 dark:text-gray-300">
+          Instructions: Use Increment/Decrement to modify the todo count, Set to specify an exact value, 
+          Toggle Complete to mark as done, and Close to delete the todo account.
         </div>
       </CardContent>
     </Card>
